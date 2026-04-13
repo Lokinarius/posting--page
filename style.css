@@ -1,0 +1,381 @@
+/* - Variaveis */
+:root {
+    --neon:       #00ff41;
+    --neon-esc:   #00b32c;
+    --neon-dim:   rgba(0, 255, 65, 0.15);
+    --neon-borda: rgba(0, 255, 65, 0.35);
+    --preto:      #000000;
+    --preto2:     #0a0a0a;
+    --preto3:     #111111;
+    --cinza:      #333333;
+    --texto:      #cccccc;
+    --branco:     #f0f0f0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Share Tech Mono', monospace;
+    background-color: var(--preto);
+    color: var(--texto);
+    cursor: default;
+}
+
+/* NAV */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: rgba(0, 0, 0, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 3rem;
+    border-bottom: 1px solid var(--neon-borda);
+}
+
+.nav-logo{
+    font-family: 'Orbiton',sans-serif;
+    font-size: 1.1rem;
+    color: var(--neon);
+    text-decoration: none;
+    letter-spacing: 0.1rem;
+    transition: text-shadow 0.3s;
+}
+.nav-log:hover {
+    text-shadow: 0 0 12px var(--neon);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--texto);
+    font-family: 'Orbiton', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    position: relative;
+    padding-bottom: 4px;
+    transition: color 0.3s;
+}
+
+.nav-links a::after {
+    content: '';
+    position:absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--neon);
+    transition: width 0.3s ease;
+}
+.nav-links a:hover,
+.nav-links a.ativo {
+    color: var(--neon);
+}
+.nav-links a:hover::after,
+.nav-links a:ativo::after {
+    width: 100%;
+}
+
+.nav-button {
+    display: none;
+    background: none;
+    border: 1px solid var(--neon);
+    color: var(--neon);
+    font-family: 'Orbiton', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+.nav-button:hover {
+    background: var(--neon-dim);
+}
+
+/* BANNER */
+#home {
+    position: relative;
+    height: 100vh;
+    min-height: 540px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: var(--preto);
+    text-align: center;
+}
+
+/* Efeito de scanlines */
+.scanlines {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 2px,
+        rgba(0, 255, 65, 0.03) 2px,
+        rgba(0, 255, 65, 0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 1;
+}
+
+.banner-texto {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 700px;
+    padding: 2rem;
+}
+
+.banner-tag {
+    font-size: 0.8rem;
+    color: var(--neon-esc);
+    letter-spacing: 0.2em;
+    margin-bottom: 1.5rem;
+}
+
+.banner-texto h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 700;
+    color: var(--neon);
+    line-height: 1.05;
+    letter-spacing: 0.1em;
+    text-shadow: 0 0 30px rgba(0, 255, 65, 0.5);
+    margin-bottom: 1.2rem;
+}
+
+.banner-sub {
+  font-size: 0.95rem;
+  color: var(--texto);
+  line-height: 1.8;
+  margin-bottom: 2.5rem;
+}
+
+.btn-banner {
+  display: inline-block;
+  text-decoration: none;
+  color: var(--neon);
+  border: 1px solid var(--neon);
+  padding: 0.85rem 2.5rem;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  transition: background 0.3s, text-shadow 0.3s;
+}
+.btn-banner:hover {
+  background: var(--neon-dim);
+  text-shadow: 0 0 10px var(--neon);
+}
+
+/* ── SEÇÕES ── */
+section {
+  padding: 5rem 4rem;
+  border-top: 1px solid var(--neon-borda);
+}
+
+#reviews  { background-color: var(--preto2); }
+#postar   { background-color: var(--preto3); }
+
+.secao-cabecalho { margin-bottom: 2.5rem; }
+
+.secao-sub {
+  font-size: 0.72rem;
+  color: var(--neon-esc);
+  letter-spacing: 0.2em;
+  margin-bottom: 0.4rem;
+}
+
+.secao-titulo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  font-weight: 700;
+  color: var(--neon);
+  letter-spacing: 0.12em;
+}
+
+.divisor {
+  width: 40px;
+  height: 1px;
+  background: var(--neon);
+  margin-top: 0.8rem;
+  box-shadow: 0 0 6px var(--neon);
+}
+
+/* ── POST RENDERIZADO ── */
+.post-card {
+  border: 1px solid var(--neon-borda);
+  background: var(--preto3);
+  padding: 2rem 2.5rem;
+  max-width: 760px;
+  transition: border-color 0.3s;
+}
+.post-card:hover { border-color: var(--neon); }
+
+.post-status {
+  font-size: 0.72rem;
+  color: var(--neon-esc);
+  letter-spacing: 0.15em;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.post-card h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.4rem;
+  color: var(--neon);
+  margin-bottom: 1rem;
+  letter-spacing: 0.08em;
+}
+
+.post-card p {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--texto);
+}
+
+.oculto { display: none; }
+
+/* Placeholder */
+.placeholder {
+  font-size: 0.85rem;
+  color: var(--cinza);
+  line-height: 2;
+  letter-spacing: 0.1em;
+}
+
+/* ── FORMULÁRIO ── */
+#form-review {
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.campo label {
+  font-size: 0.75rem;
+  color: var(--neon-esc);
+  letter-spacing: 0.18em;
+}
+
+.campo input,
+.campo textarea {
+  background: var(--preto);
+  border: 1px solid var(--cinza);
+  color: var(--branco);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.95rem;
+  padding: 0.8rem 1rem;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  resize: vertical;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+  border-color: var(--neon);
+  box-shadow: 0 0 8px rgba(0, 255, 65, 0.2);
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+  color: var(--cinza);
+}
+
+.btn-enviar {
+  align-self: flex-start;
+  background: transparent;
+  border: 1px solid var(--neon);
+  color: var(--neon);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  padding: 0.85rem 2.2rem;
+  cursor: pointer;
+  transition: background 0.3s, text-shadow 0.3s;
+}
+.btn-enviar:hover {
+  background: var(--neon-dim);
+  text-shadow: 0 0 8px var(--neon);
+}
+.btn-enviar:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.form-status {
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  min-height: 1.2rem;
+}
+.form-status.ok  { color: var(--neon); }
+.form-status.err { color: #ff4444; }
+
+/* ── VOLTAR AO TOPO ── */
+.voltar-topo {
+  text-align: center;
+  padding: 1rem;
+  border-top: 1px solid var(--neon-borda);
+  background: var(--preto);
+}
+.voltar-topo a {
+  text-decoration: none;
+  color: var(--cinza);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  transition: color 0.3s;
+}
+.voltar-topo a:hover { color: var(--neon); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--preto);
+  color: var(--cinza);
+  text-align: center;
+  padding: 2rem;
+  font-size: 0.82rem;
+  line-height: 1.9;
+  border-top: 1px solid var(--neon-borda);
+}
+footer strong { color: var(--neon); }
+
+/* ── RESPONSIVO ── */
+@media (max-width: 768px) {
+  nav     { padding: 0.85rem 1.5rem; }
+  section { padding: 3.5rem 1.5rem; }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 58px; left: 0; right: 0;
+    background: rgba(0,0,0,0.98);
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--neon-borda);
+    gap: 0;
+  }
+  .nav-links.aberto { display: flex; }
+  .nav-links li { padding: 0.75rem 1.5rem; }
+  .nav-button { display: block; }
+}

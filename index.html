@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual World</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav id="topo">
+        <a href="#topo" class="nav-logo">&gt; VIRTUAL_WORLD</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#reviews">REVIEWS</a></li>
+            <li><a href="#postar">POSTAR</a></li>
+        </ul>
+        <button class="nav-button" id="navButton" aria-label="Menu">MENU</button>
+    </nav>
+
+    <main>
+
+        <!-- Banner -->
+         <section id="home">
+            <div class="scanlines"></div>
+            <div class="banner-texto">
+                <p class="banner-tag">>SISTEMA ONLINE // REVIEWS ATIVAS</p>
+                <h1>VIRTUAL <br/>WORLD</h1>
+                <p class="banner-sub">Reviews honestas do universo dos games</p>
+                <a href="#postar" class="btn-banner">> PUBLICAR REVIEW</a>
+            </div>
+         </section>
+
+        <!-- Area de reviews -->
+        <section id="reviews">
+            <div class="secao-cabecalho">
+                <p class="secao-sub">> TRANSMISSÕES RECENTES</p>
+                <h2 class="secao-titulo">REVIEWS</h2>
+                <div class="divisor"></div>
+            </div>
+
+            <!-- Post renderzidado -->
+            <article id="post-renderizado" class="post-card oculto">
+                <span class="post-status">> POST RECEBIDO // ID: <span id="post-id"></span></span>
+                <h2 id="renderizador-titulo"></h2>
+                <p id="renderizador-conteudo"></p>
+            </article>
+
+            <!-- Placeholder para novos posts -->
+            <div class="placeholder" id="placeholder">
+                <p>> NENHUM POST PUBLICADO AINDA</p>
+                <p>> </p>
+            </div>
+        </section>
+
+        <!-- Formulario de post -->
+        <section id="postar">
+            <div class="secao-cabecalho">
+                <p class="secao-sub">> NOVA REVIEW</p>
+                <h2 class="secao-titulo">POSTAR REVIEW</h2>
+                <div class="divisor"></div>
+            </div>
+
+            <form id="form-review">
+                <div class="campo">
+                    <label for="titulo-input">> TÍTULO DO JOGO</label>
+                    <input 
+                    type="text"
+                    id="titulo-input"
+                    placeholder="Ex: Doom Eternal, Hollow Knight..."
+                    autocomplete="off"
+                    required
+                    />
+                </div>
+
+                <div class="campo">
+                    <label for="conteudo-input">> REVIEW</label>
+                    <textarea
+                    id="conteudo-input"
+                    rows="6"
+                    placeholder="Escreva sua review aqui..."
+                    required
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="btn-enviar">> PUBLICAR REVIEW</button>
+
+                <p class="form-status" id="form-status"></p>
+            </form>
+        </section>
+
+    </main>
+
+    <div class="voltar-topo">
+        <a href="#topo">>VOLTAR AO TOPO</a>
+    </div>
+
+    <footer>
+        <p><strong>VIRTUAL_WORLD</strong>&copy; 2026</p>
+        <p>> TODOS OS DIREITOS RESERVADOS</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
