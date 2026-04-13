@@ -26,9 +26,12 @@ Blog de reviews de jogos com estética retrofuturista, desenvolvido como projeto
 
 - HTML5
 - CSS3
-- JavaScript (Vanilla)
+- JavaScript
 - [JSONPlaceholder API](https://jsonplaceholder.typicode.com/) — API pública para simulação de posts
 
 ---
 
-## 📁 Estrutura de arquivos
+## 🌐 Deploy
+
+Acesse o projeto online via GitHub Pages:  
+**[lokinarius.github.io/posting--page](https://lokinarius.github.io/posting--page/)**
