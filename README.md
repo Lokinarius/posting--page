@@ -1,16 +1,16 @@
-# 🎮 Virtual World
+ Virtual World
 
 Blog de reviews de jogos com estética retrofuturista, desenvolvido como projeto prático de front-end.
 
 ---
 
-## 📸 Preview
+ Preview
 
-> Interface terminal-style com efeito scanlines, paleta verde neon e tipografia Orbitron.
+Interface terminal-style com efeito scanlines, paleta verde neon e tipografia Orbitron.
 
 ---
 
-## 🚀 Funcionalidades
+ Funcionalidades
 
 - Banner animado com efeito scanlines
 - Formulário para publicar reviews de jogos
@@ -22,7 +22,7 @@ Blog de reviews de jogos com estética retrofuturista, desenvolvido como projeto
 
 ---
 
-## 🛠️ Tecnologias
+ Tecnologias
 
 - HTML5
 - CSS3
@@ -31,7 +31,7 @@ Blog de reviews de jogos com estética retrofuturista, desenvolvido como projeto
 
 ---
 
-## 🌐 Deploy
+Deploy
 
 Acesse o projeto online via GitHub Pages:  
 **[lokinarius.github.io/posting--page](https://lokinarius.github.io/posting--page/)**
